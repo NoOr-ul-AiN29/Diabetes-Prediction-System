@@ -20,6 +20,14 @@ st.write(
 def load_model():
     return joblib.load("diabetes_prediction_model.pkl")
 
+import sklearn
+
+st.write("Scikit-learn version:", sklearn.__version__)
+
+imputer = model.named_steps["imputer"]
+
+st.write("Imputer has _fill_dtype:", hasattr(imputer, "_fill_dtype"))
+st.write("Imputer fitted attributes:", imputer.__dict__)
 model = load_model()
 
 st.subheader("Patient Information")
